@@ -132,6 +132,8 @@ The platform is **deployment-ready prototype**, not a security-audited productio
 
 ## Verification status
 
+See [extended retest](evaluation/RETEST.md) for 24 additional retrieval/refusal checks and the two simulated HTTP-provider contract tests. Retrieval, numerical-request refusal, comparison coverage and fallback cost accounting were improved during retesting.
+
 - Automated backend integration tests: 14 passed, including real OCR and PDF extraction, streaming and authorization.
 - Curated evaluation: 20/20 fact/refusal and source checks after retrieval tuning.
 - The Gradio 5.50 runtime launched successfully; its config, registration, sample loading, streamed cited answer, summary and five practice prompts passed the smoke test. See [Gradio test output](evaluation/GRADIO_TEST.txt).

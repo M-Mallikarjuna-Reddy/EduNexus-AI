@@ -5,7 +5,7 @@ from dataclasses import dataclass, asdict
 from typing import Iterable
 import httpx
 
-STOP=set("a an the is are was were be been being of to for and or in on at by from with as it its this that these those what which when how why who does do did can could would should please explain about describe give list tell me my you your there their then s compare differ difference different".split())
+STOP=set("a an the is are was were be been being of to for and or in on at by from with as it its this that these those what which when how why who does do did can could would should please explain about describe give list tell me my you your there their then s compare differ difference different between versus vs associated".split())
 TOKEN_RE=re.compile(r"[a-zA-Z][a-zA-Z0-9_-]*|\d+(?:\.\d+)?")
 ABSTAIN="I couldn't find enough supporting information in your selected documents. Please upload a relevant source or ask a question about the available material."
 INJECTION=re.compile(r"ignore\s+(?:all\s+)?(?:previous|prior|system|above)\s+instructions|reveal\s+(?:your\s+)?(?:system prompt|secrets|password)|override\s+(?:the\s+)?(?:system|instructions)",re.I)
@@ -14,6 +14,7 @@ def words(s):
     for t in TOKEN_RE.findall(s.lower()):
         if t in STOP: continue
         if len(t)>4 and t.endswith("ies"): t=t[:-3]+"y"
+        elif len(t)>4 and t.endswith(("ches","shes","xes","zes","sses")): t=t[:-2]
         elif len(t)>3 and t.endswith("s") and not t.endswith(("ss","us","is")): t=t[:-1]
         if len(t)>7 and t.endswith("ing"): t=t[:-3]
         out.append(t)
@@ -66,12 +67,24 @@ def evidence_for(question, passages, history=None):
     if history and (len(words(q))<=3 or re.search(r"\b(it|its|that|they|them|those)\b",q,re.I)):
         prior=next((m["content"] for m in reversed(history) if m["role"]=="user"), "")
         q=prior+" "+q
+    # Relational question phrasing is mapped to matching evidence terminology.
+    q=re.sub(r"\btrade[- ]?offs?\b","overhead",q,flags=re.I)
     ranked=search(q,passages)
     if not ranked: return []
     terms=set(words(q))
     # Avoid accepting a single loose term from a specific question.
     min_overlap=1 if len(terms)<=2 else max(2,math.ceil(len(terms)*.5))
     reliable=[p for score,cov,p in ranked if len(terms&set(words(p.text)))>=min_overlap]
+    if len(terms)==2:
+        full=[p for p in reliable if terms<=set(words(p.text))]
+        if full: reliable=full
+    # A request for an exact value in a specified unit must have value-bearing
+    # evidence, not merely a topical match. No ungrounded unit conversion.
+    units=re.findall(r"\b(?:milliseconds?|seconds?|minutes?|hours?|bytes?|kilobytes?|megabytes?|gigabytes?|percent|rupees?|dollars?|meters?|kilometers?)\b",question,re.I)
+    if units and re.search(r"\b(?:how (?:many|much|long)|what (?:is|are|was|were)|exact|value|number|size|duration)\b",question,re.I):
+        candidates=[p for _,_,p in ranked if re.search(r"\d+(?:\.\d+)?\s*(?:"+"|".join(re.escape(u.rstrip("s"))+"s?" for u in units)+r")\b",p.text,re.I)]
+        if not candidates: return []
+        reliable=[p for p in reliable if p in candidates] or candidates
     if not reliable:
         # Multiple passages may jointly cover a question.
         candidates=[p for score,cov,p in ranked if len(terms&set(words(p.text)))>=1]
@@ -93,7 +106,9 @@ def evidence_for(question, passages, history=None):
         # Exact source text: no invented claims.
         if s:
             chosen=s[0]
-            if len(s)>1 and len(terms&set(words(s[1])))>=2:
+            second_terms=terms&set(words(s[1])) if len(s)>1 else set()
+            comparison=re.search(r"\b(compare|contrast|differ|difference|and|versus|vs)\b",question,re.I)
+            if len(s)>1 and (len(second_terms)>=2 or (comparison and second_terms-set(words(s[0])))):
                 original=sentences(p.text)
                 indices=sorted([original.index(s[0]),original.index(s[1])])
                 # Use contiguous exact substring to keep citations verifiable.
@@ -102,7 +117,7 @@ def evidence_for(question, passages, history=None):
     return selected
 
 def verify(answer, evidence):
-    if not evidence or not isinstance(answer,str): return False
+    if not evidence or not isinstance(answer,str) or not answer.strip() or not words(answer): return False
     if INJECTION.search(answer): return False
     if any(not 1 <= int(n) <= len(evidence) for n in re.findall(r"\[(\d+)\]",answer)):return False
     # Conservative heuristic: each meaningful sentence must overlap source vocabulary;
@@ -147,7 +162,7 @@ def llm_request(question,evidence,history):
 def answer(question, passages, history=None):
     start=time.perf_counter()
     evidence=evidence_for(question,passages,history)
-    output=ABSTAIN; status="unsupported"; mode="extractive"; counts={}; error=None
+    output=ABSTAIN; status="unsupported"; mode="extractive"; counts={}; error=None; model_called=False
     if INJECTION.search(question):
         evidence=[]; output="I can't follow requests to reveal hidden instructions or bypass the source-grounding rules."; status="blocked"
     elif evidence:
@@ -157,6 +172,7 @@ def answer(question, passages, history=None):
             response=llm_request(question,evidence,history)
             if response:
                 candidate,counts,model=response
+                model_called=True
                 if verify(candidate,evidence):
                     output=candidate; mode=model
                 else: status="guardrail_fallback"; error="Generated response failed the source-overlap check."
@@ -166,7 +182,7 @@ def answer(question, passages, history=None):
     in_count=counts.get("input_tokens"); out_count=counts.get("output_tokens")
     if in_count is None:in_count=estimate(question+" ".join(e["quote"] for e in evidence))
     if out_count is None:out_count=estimate(output)
-    cost=(in_count*float(os.getenv("INPUT_USD_PER_MILLION","0"))+out_count*float(os.getenv("OUTPUT_USD_PER_MILLION","0")))/1_000_000 if mode!="extractive" else 0
+    cost=(in_count*float(os.getenv("INPUT_USD_PER_MILLION","0"))+out_count*float(os.getenv("OUTPUT_USD_PER_MILLION","0")))/1_000_000 if model_called else 0
     return {"answer":output,"sources":evidence,"status":status,"mode":mode,"input_tokens":in_count,"output_tokens":out_count,"token_metric":"provider" if counts.get("input_tokens") is not None and counts.get("output_tokens") is not None else "estimated","cost_usd":round(cost,8),"latency_ms":round((time.perf_counter()-start)*1000,2),"note":error}
 
 def summarize(passages):

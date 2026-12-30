@@ -1,0 +1,2 @@
+PASS [ollama simulated provider]: request format, response parsing, usage/cost, hallucinated number rejection, empty response fallback.
+PASS [openai-compatible simulated provider]: request format, response parsing, usage/cost, hallucinated number rejection, empty response fallback.
