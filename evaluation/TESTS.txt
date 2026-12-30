@@ -1,0 +1,24 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_analytics_and_cache (test_app.AppTests.test_analytics_and_cache) ... ok
+test_auth (test_app.AppTests.test_auth) ... ok
+test_chat_with_citation (test_app.AppTests.test_chat_with_citation) ... ok
+test_injection (test_app.AppTests.test_injection) ... ok
+test_invalid_upload (test_app.AppTests.test_invalid_upload) ... invalid pdf header: b'inval'
+EOF marker not found
+EOF marker not found
+ok
+test_isolation (test_app.AppTests.test_isolation) ... ok
+test_ocr (test_app.AppTests.test_ocr) ... ok
+test_pdf (test_app.AppTests.test_pdf) ... ok
+test_provider_fallback (test_app.AppTests.test_provider_fallback) ... ok
+test_scope (test_app.AppTests.test_scope) ... ok
+test_stream (test_app.AppTests.test_stream) ... ok
+test_summary_and_practice (test_app.AppTests.test_summary_and_practice) ... ok
+test_unsupported (test_app.AppTests.test_unsupported) ... ok
+test_upload_remove (test_app.AppTests.test_upload_remove) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.221s
+
+OK

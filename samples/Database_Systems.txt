@@ -1,0 +1,15 @@
+Database Systems — Lecture Notes (original sample)
+
+A primary key uniquely identifies each row in a relational table and cannot contain null values.
+
+A foreign key references a key in another table to maintain referential integrity between related tables.
+
+Normalization organizes relations to reduce unnecessary data redundancy and update anomalies.
+
+Transactions and Performance
+
+A transaction is a logical unit of database work. ACID stands for atomicity, consistency, isolation and durability.
+
+An index is an auxiliary data structure that can speed up retrieval but consumes extra storage and adds overhead to writes.
+
+A database lock restricts concurrent access to a data item to preserve consistency during transactions.

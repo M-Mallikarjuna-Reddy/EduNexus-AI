@@ -1,0 +1,168 @@
+[
+  {
+    "title": "Service ready",
+    "endpoint": "GET /health",
+    "caption": "FastAPI reports the actual configured mode. No model API key is required for this local demo.",
+    "response": {
+      "status": "ok",
+      "provider": "extractive",
+      "model": "none"
+    }
+  },
+  {
+    "title": "Personal knowledge base",
+    "endpoint": "POST /api/samples",
+    "caption": "Three original study documents are loaded into the authenticated user's private collection.",
+    "response": [
+      {
+        "name": "Computer_Networks.txt",
+        "passages": 8,
+        "pages": 2
+      },
+      {
+        "name": "Database_Systems.txt",
+        "passages": 8,
+        "pages": 2
+      },
+      {
+        "name": "Operating_Systems.txt",
+        "passages": 8,
+        "pages": 2
+      }
+    ]
+  },
+  {
+    "title": "Direct source answer",
+    "endpoint": "POST /api/chat/stream",
+    "caption": "The answer quotes supporting course notes, with document and page references.",
+    "response": {
+      "question": "What are the four necessary conditions for deadlock?",
+      "answer": "The four necessary conditions for deadlock are mutual exclusion, hold and wait, no preemption, and circular wait. [1]",
+      "sources": [
+        {
+          "document": "Operating_Systems.txt",
+          "page": 2
+        }
+      ],
+      "status": "grounded",
+      "mode": "extractive"
+    }
+  },
+  {
+    "title": "Multi-passage retrieval",
+    "endpoint": "POST /api/chat/stream",
+    "caption": "The assistant retrieves information across pages in the knowledge base.",
+    "response": {
+      "question": "What do DNS and DHCP do?",
+      "answer": "DNS translates domain names into IP addresses. [1]\n\nDHCP automatically assigns IP addresses and other network configuration parameters to devices on a network. [2]",
+      "sources": [
+        {
+          "document": "Computer_Networks.txt",
+          "page": 1
+        },
+        {
+          "document": "Computer_Networks.txt",
+          "page": 2
+        }
+      ],
+      "status": "grounded",
+      "mode": "extractive"
+    }
+  },
+  {
+    "title": "Unsupported question",
+    "endpoint": "POST /api/chat/stream",
+    "caption": "The assistant declines a question whose answer is missing rather than inventing an answer.",
+    "response": {
+      "question": "What is the capital of Brazil?",
+      "answer": "I couldn't find enough supporting information in your selected documents. Please upload a relevant source or ask a question about the available material.",
+      "sources": [],
+      "status": "unsupported",
+      "mode": "extractive"
+    }
+  },
+  {
+    "title": "Selected document summary",
+    "endpoint": "POST /api/summarize",
+    "caption": "Each summary point is copied from the source and carries a page reference.",
+    "response": [
+      {
+        "point": "A process is a program in execution.",
+        "document": "Operating_Systems.txt",
+        "page": 1
+      },
+      {
+        "point": "A thread is a unit of execution within a process.",
+        "document": "Operating_Systems.txt",
+        "page": 1
+      },
+      {
+        "point": "Round robin scheduling assigns each ready process a fixed time quantum.",
+        "document": "Operating_Systems.txt",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "title": "Five practice questions",
+    "endpoint": "POST /api/practice",
+    "caption": "Practice prompts include source-backed answers for self-assessment.",
+    "response": [
+      {
+        "question": "Complete the statement: Each process has its own address space and a ______.",
+        "page": 1
+      },
+      {
+        "question": "What is a thread?",
+        "page": 1
+      },
+      {
+        "question": "Complete the statement: Threads of the same process share ______.",
+        "page": 1
+      },
+      {
+        "question": "Complete the statement: Round robin scheduling assigns each ______.",
+        "page": 1
+      },
+      {
+        "question": "Complete the statement: When its quantum expires, an unfinished process ______.",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "title": "Monitoring and cost tracking",
+    "endpoint": "GET /api/analytics",
+    "caption": "The dashboard API records actual query count, outcome, latency and estimated token usage; local source mode costs $0.",
+    "response": {
+      "queries": 3,
+      "input_tokens": 95,
+      "output_tokens": 110,
+      "cost_usd": 0.0,
+      "avg_latency_ms": 0.45999999999999996,
+      "cache_hits": 0,
+      "statuses": [
+        {
+          "status": "grounded",
+          "count": 2
+        },
+        {
+          "status": "unsupported",
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "title": "Evaluation results",
+    "endpoint": "python evaluation/run_evaluation.py",
+    "caption": "The evaluation was run on the curated 20-question set in extractive mode. It is not a real-LLM or independent benchmark.",
+    "response": {
+      "direct": "10/10",
+      "multi-passage": "5/5",
+      "unsupported refusal": "5/5",
+      "source accuracy": "20/20",
+      "integration tests": "14/14"
+    }
+  }
+]

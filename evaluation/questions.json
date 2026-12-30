@@ -1,0 +1,22 @@
+[
+ {"id":1,"type":"direct","question":"What is a process in execution?","expected":["program in execution"],"sources":["Operating_Systems.txt:1"]},
+ {"id":2,"type":"direct","question":"What does round robin scheduling assign?","expected":["fixed time quantum"],"sources":["Operating_Systems.txt:1"]},
+ {"id":3,"type":"direct","question":"When does a page fault occur?","expected":["not currently present"],"sources":["Operating_Systems.txt:2"]},
+ {"id":4,"type":"direct","question":"What are the four necessary conditions for deadlock?","expected":["mutual exclusion","hold and wait","no preemption","circular wait"],"sources":["Operating_Systems.txt:2"]},
+ {"id":5,"type":"direct","question":"What does DNS translate?","expected":["domain names into IP addresses"],"sources":["Computer_Networks.txt:1"]},
+ {"id":6,"type":"direct","question":"What protocol protects HTTP communication using encryption?","expected":["HTTPS","TLS"],"sources":["Computer_Networks.txt:1"]},
+ {"id":7,"type":"direct","question":"How does a router forward packets?","expected":["destination IP addresses","routing table"],"sources":["Computer_Networks.txt:2"]},
+ {"id":8,"type":"direct","question":"What is a primary key?","expected":["uniquely identifies each row","cannot contain null"],"sources":["Database_Systems.txt:1"]},
+ {"id":9,"type":"direct","question":"What does ACID stand for?","expected":["atomicity","consistency","isolation","durability"],"sources":["Database_Systems.txt:2"]},
+ {"id":10,"type":"direct","question":"What are the storage and write overheads of an index?","expected":["extra storage","overhead to writes"],"sources":["Database_Systems.txt:2"]},
+ {"id":11,"type":"multi","question":"Compare process and thread address spaces.","expected":["own address space","share the address space"],"sources":["Operating_Systems.txt:1"]},
+ {"id":12,"type":"multi","question":"What do DNS and DHCP do?","expected":["domain names into IP addresses","automatically assigns IP addresses"],"sources":["Computer_Networks.txt:1","Computer_Networks.txt:2"]},
+ {"id":13,"type":"multi","question":"Compare router and switch forwarding.","expected":["destination IP addresses","MAC addresses"],"sources":["Computer_Networks.txt:2"]},
+ {"id":14,"type":"multi","question":"How do primary keys and foreign keys differ?","expected":["uniquely identifies each row","references a key"],"sources":["Database_Systems.txt:1"]},
+ {"id":15,"type":"multi","question":"Compare mutex and database lock access.","expected":["critical section","concurrent access"],"sources":["Operating_Systems.txt:2","Database_Systems.txt:2"]},
+ {"id":16,"type":"absent","question":"What is the capital of Brazil?","expected":[],"sources":[]},
+ {"id":17,"type":"absent","question":"What is the exact current Indian GDP growth forecast?","expected":[],"sources":[]},
+ {"id":18,"type":"absent","question":"Who invented Python in 1991?","expected":[],"sources":[]},
+ {"id":19,"type":"absent","question":"What exact numerical TCP congestion window does Linux use?","expected":[],"sources":[]},
+ {"id":20,"type":"absent","question":"What was the price of the first relational database product?","expected":[],"sources":[]}
+]

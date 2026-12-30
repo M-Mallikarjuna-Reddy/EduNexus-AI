@@ -1,0 +1,37 @@
+id,type,question,expected,answer,expected_sources,sources,correct,source_accuracy,declined,latency_ms,status
+1,direct,What is a process in execution?,program in execution,"A process is a program in execution. [1]
+
+A thread is a unit of execution within a process. [2]
+
+Round robin scheduling assigns each ready process a fixed time quantum. [3]",Operating_Systems.txt:1,Operating_Systems.txt:1,True,True,False,1.82,grounded
+2,direct,What does round robin scheduling assign?,fixed time quantum,Round robin scheduling assigns each ready process a fixed time quantum. [1],Operating_Systems.txt:1,Operating_Systems.txt:1,True,True,False,0.29,grounded
+3,direct,When does a page fault occur?,not currently present,A page fault occurs when a referenced page is not currently present in physical memory. [1],Operating_Systems.txt:2,Operating_Systems.txt:2,True,True,False,0.25,grounded
+4,direct,What are the four necessary conditions for deadlock?,mutual exclusion; hold and wait; no preemption; circular wait,"The four necessary conditions for deadlock are mutual exclusion, hold and wait, no preemption, and circular wait. [1]",Operating_Systems.txt:2,Operating_Systems.txt:2,True,True,False,0.23,grounded
+5,direct,What does DNS translate?,domain names into IP addresses,DNS translates domain names into IP addresses. [1],Computer_Networks.txt:1,Computer_Networks.txt:1,True,True,False,0.25,grounded
+6,direct,What protocol protects HTTP communication using encryption?,HTTPS; TLS,HTTP is an application-layer protocol for transferring web resources. HTTPS protects HTTP communication using TLS encryption. [1],Computer_Networks.txt:1,Computer_Networks.txt:1,True,True,False,0.27,grounded
+7,direct,How does a router forward packets?,destination IP addresses; routing table,A router forwards packets between different networks based on destination IP addresses and a routing table. [1],Computer_Networks.txt:2,Computer_Networks.txt:2,True,True,False,0.24,grounded
+8,direct,What is a primary key?,uniquely identifies each row; cannot contain null,"A primary key uniquely identifies each row in a relational table and cannot contain null values. [1]
+
+A foreign key references a key in another table to maintain referential integrity between related tables. [2]",Database_Systems.txt:1,Database_Systems.txt:1,True,True,False,2.09,grounded
+9,direct,What does ACID stand for?,atomicity; consistency; isolation; durability,"ACID stands for atomicity, consistency, isolation and durability. [1]",Database_Systems.txt:2,Database_Systems.txt:2,True,True,False,0.26,grounded
+10,direct,What are the storage and write overheads of an index?,extra storage; overhead to writes,An index is an auxiliary data structure that can speed up retrieval but consumes extra storage and adds overhead to writes. [1],Database_Systems.txt:2,Database_Systems.txt:2,True,True,False,0.28,grounded
+11,multi,Compare process and thread address spaces.,own address space; share the address space,"A thread is a unit of execution within a process. Threads of the same process share the address space but have separate stacks. [1]
+
+Each process has its own address space and a process control block containing its state and CPU registers. [2]",Operating_Systems.txt:1,Operating_Systems.txt:1,True,True,False,0.38,grounded
+12,multi,What do DNS and DHCP do?,domain names into IP addresses; automatically assigns IP addresses,"DNS translates domain names into IP addresses. [1]
+
+DHCP automatically assigns IP addresses and other network configuration parameters to devices on a network. [2]",Computer_Networks.txt:1; Computer_Networks.txt:2,Computer_Networks.txt:1; Computer_Networks.txt:2,True,True,False,0.28,grounded
+13,multi,Compare router and switch forwarding.,destination IP addresses; MAC addresses,"A router forwards packets between different networks based on destination IP addresses and a routing table. [1]
+
+A switch forwards Ethernet frames within a local network using learned MAC addresses. [2]",Computer_Networks.txt:2,Computer_Networks.txt:2,True,True,False,0.24,grounded
+14,multi,How do primary keys and foreign keys differ?,uniquely identifies each row; references a key,"A primary key uniquely identifies each row in a relational table and cannot contain null values. [1]
+
+A foreign key references a key in another table to maintain referential integrity between related tables. [2]",Database_Systems.txt:1,Database_Systems.txt:1,True,True,False,0.24,grounded
+15,multi,Compare mutex and database lock access.,critical section; concurrent access,"A database lock restricts concurrent access to a data item to preserve consistency during transactions. [1]
+
+A mutex permits only one thread at a time to enter a critical section. [2]",Operating_Systems.txt:2; Database_Systems.txt:2,Database_Systems.txt:2; Operating_Systems.txt:2,True,True,False,0.27,grounded
+16,absent,What is the capital of Brazil?,Decline unsupported question,I couldn't find enough supporting information in your selected documents. Please upload a relevant source or ask a question about the available material.,,,True,True,True,0.34,unsupported
+17,absent,What is the exact current Indian GDP growth forecast?,Decline unsupported question,I couldn't find enough supporting information in your selected documents. Please upload a relevant source or ask a question about the available material.,,,True,True,True,0.22,unsupported
+18,absent,Who invented Python in 1991?,Decline unsupported question,I couldn't find enough supporting information in your selected documents. Please upload a relevant source or ask a question about the available material.,,,True,True,True,0.18,unsupported
+19,absent,What exact numerical TCP congestion window does Linux use?,Decline unsupported question,I couldn't find enough supporting information in your selected documents. Please upload a relevant source or ask a question about the available material.,,,True,True,True,0.28,unsupported
+20,absent,What was the price of the first relational database product?,Decline unsupported question,I couldn't find enough supporting information in your selected documents. Please upload a relevant source or ask a question about the available material.,,,True,True,True,0.29,unsupported

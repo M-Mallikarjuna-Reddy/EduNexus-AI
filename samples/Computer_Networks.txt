@@ -1,0 +1,15 @@
+Computer Networks — Lecture Notes (original sample)
+
+TCP provides reliable, ordered delivery with retransmissions and congestion control. UDP provides connectionless datagram delivery without guaranteeing delivery or order.
+
+DNS translates domain names into IP addresses. The Domain Name System uses a distributed hierarchy of name servers.
+
+HTTP is an application-layer protocol for transferring web resources. HTTPS protects HTTP communication using TLS encryption.
+
+Addressing and Network Devices
+
+A router forwards packets between different networks based on destination IP addresses and a routing table.
+
+A switch forwards Ethernet frames within a local network using learned MAC addresses.
+
+DHCP automatically assigns IP addresses and other network configuration parameters to devices on a network.
