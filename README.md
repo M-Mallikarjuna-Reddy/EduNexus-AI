@@ -97,6 +97,8 @@ The official [NEXIS SOLUTIONS LLMs repository](https://github.com/rakeshsoniiii/
 python evaluation/run_evaluation.py
 python -m pip install -r requirements-dev.txt
 python -m unittest discover -s tests -v
+# With requirements-gradio.txt installed, run the interface smoke test:
+python tests/gradio_smoke.py
 ```
 
 See [evaluation report](evaluation/REPORT.md), [20 questions](evaluation/questions.json), [raw results](evaluation/results.csv), and [integration test output](evaluation/TESTS.txt). The 20-question set covers 10 direct, 5 multi-passage, and 5 absent questions. The final retrieval was refined using this test set; its score is not an independent generalization estimate.
@@ -132,4 +134,5 @@ The platform is **deployment-ready prototype**, not a security-audited productio
 
 - Automated backend integration tests: 14 passed, including real OCR and PDF extraction, streaming and authorization.
 - Curated evaluation: 20/20 fact/refusal and source checks after retrieval tuning.
-- The optional Gradio dependency, local visual browser test, configured real LLM and live cloud service could not be run in the build environment. A runnable browser-test script is included; the demonstration uses actual API responses, not fabricated screenshots.
+- The Gradio 5.50 runtime launched successfully; its config, registration, sample loading, streamed cited answer, summary and five practice prompts passed the smoke test. See [Gradio test output](evaluation/GRADIO_TEST.txt).
+- The local visual browser test, configured real LLM and live cloud service could not be run in the build environment. A runnable browser-test script is included; the demonstration uses actual API responses, not fabricated screenshots.

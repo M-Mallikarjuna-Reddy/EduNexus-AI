@@ -1,0 +1,2 @@
+Closing server running on port: 7861
+PASS: Gradio 5 runtime launched; /config, registration, sample loading, streamed chat with citation, summary and five practice questions.
